@@ -19,4 +19,4 @@ The interface is in Spanish and uses fictional data. **Reloading resets changes 
 
 The guides describe the full private application. The English guide keeps the Spanish control labels so you can find them on screen.
 
-This first release contains the guides and the [v26 mock-up](mockup/index.html). The source code for the full system will follow separately. The architecture document refers to the original workspace, including an earlier private prototype. Its commit references, build instructions and test results belong to that workspace. Private links have been replaced with text references.
+The source code for the full system will follow separately. This release includes the guides and the [v26 mock-up](mockup/index.html). The commit references, build instructions and test results in the architecture guide refer to the original workspace, which includes an earlier private prototype. I’ve replaced private links with text references.
