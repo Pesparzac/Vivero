@@ -115,6 +115,15 @@ A record with the status **En investigación** (Under investigation) and a compl
 
 The `buffer.created` and `investigation.ready` events communicate the ID to look up. The client establishes and renews the subscription. Buffer notifications are also replicated in Recepción. The service verifies the destination, encrypts subscription data and signs outgoing messages. `eventWork` processes the queue when requests arrive and manages retries. A notification alone does not establish that the research has been carried out. To investigate, compare `estado_eventos` with `cola_investigacion` or `consultar_buffer`.
 
+### The subscription defines what the Dot does
+
+The event identifies what happened and which record to look up. **The subscription’s persistent configuration in the Dot defines what it should do and what it is authorised to do.** The Dot loads that rule on each run; it need not infer it from chat history or the incoming Markdown. The signature authenticates the notification, but the notification alone does not authorise an action.
+
+- **`buffer.created` · Import.** In operational mode, the Dot checks the receipt and its destination, imports the entry with its complete Markdown and verifies the result. If the destination is unclear, the entry stays pending. Importing an idea does not start research or monitoring.
+- **`investigation.ready` · Notification.** It signals that a record is ready; it does not assign the work. **Investigar con Dot (Research with Dot, VIV-043)**, not yet implemented, separates the explicit request from this notification. Its subscription will authorise research on the specified record only and save the findings with their sources. The record will show that research has started only after the Dot acknowledges the request.
+
+The buffer’s operational mode was configured on 18 December 2026, after v26. The saved rule and manual import were verified; the first end-to-end automatic import is still to be verified. The test should start in a session with no chat history, confirm the result in Vivero and replay the same event to check that it creates no duplicate. A research readiness event must not start any work. The subscription is not replaced with polling.
+
 ## 7. Data exchange and recovery
 
 The `vivero: 2` format stores metadata, the title, the original capture and the main text. Records are separated by `<!-- vivero -->` on a line of its own between blank lines. The writer escapes lines that could be mistaken for delimiters. Earlier formats remain readable. The web interface imports projects first and maps their IDs when importing dependent records. MCP receives one block per call and lets you supply the new project ID.
