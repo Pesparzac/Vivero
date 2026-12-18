@@ -115,6 +115,15 @@ Una ficha en **En investigación** con objetivo y criterio completos puede entra
 
 Los eventos `buffer.created` e `investigation.ready` comunican el ID que debe consultarse. El cliente establece y renueva la suscripción. Los avisos de búfer también se replican en Recepción. El servicio verifica el destino, cifra los datos de suscripción y firma los envíos. `eventWork` procesa la cola con ocasión de solicitudes y gestiona reintentos. Un aviso no demuestra que se haya realizado la investigación. Para diagnosticarlo, compara `estado_eventos` con `cola_investigacion` o `consultar_buffer`.
 
+### La regla de actuación vive en la suscripción
+
+El evento identifica qué ha ocurrido y qué registro consultar. **La configuración persistente de la suscripción en el Dot define qué debe hacer al recibirlo y qué tiene autorizado.** El Dot carga esa regla en cada ejecución: no tiene que deducirla del historial de chat ni del Markdown recibido. La firma autentica el aviso, pero el aviso por sí solo no autoriza una acción.
+
+- **`buffer.created` · Incorporación.** En el modo operativo, el Dot comprueba el recibo y su destino, incorpora la entrada con el Markdown íntegro y verifica el resultado. Si el destino no está claro, deja la entrada pendiente. Incorporar una idea no inicia una investigación ni una monitorización.
+- **`investigation.ready` · Aviso.** Indica que una ficha está lista; no encarga el trabajo. **Investigar con Dot (VIV-043)**, pendiente de implementación, separa el encargo explícito de ese aviso. Su suscripción autorizará investigar únicamente la ficha indicada y guardar el resultado con sus fuentes. La ficha solo figurará como iniciada cuando el Dot confirme que ha tomado el encargo.
+
+El modo operativo del búfer se configuró el 18 de diciembre de 2026, después de la v26. Se verificaron la regla guardada y la incorporación manual; queda por comprobar la primera incorporación automática de extremo a extremo. La prueba debe partir de una sesión sin historial, confirmar el resultado en Vivero y reenviar el mismo evento para comprobar que no se duplica. Un evento de disponibilidad de investigación no debe arrancar ningún trabajo. No se sustituye la suscripción por sondeos.
+
 ## 7. Intercambio y recuperación
 
 El formato `vivero: 2` guarda metadatos, título, captura original y desarrollo. El separador entre fichas es `<!-- vivero -->` en una línea entre líneas vacías. El escritor escapa las líneas que podrían confundirse con delimitadores. Se mantiene la lectura de formatos anteriores. La web importa proyectos primero y traduce sus ID al importar las fichas dependientes. MCP recibe un bloque por llamada y permite pasar el nuevo ID del proyecto.
